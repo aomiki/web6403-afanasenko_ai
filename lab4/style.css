@@ -1,0 +1,262 @@
+:root {
+    --ink: #000000;
+    --text: #ffffff;
+    --header: rgba(0, 0, 0, 0.6);
+    --accent: #ff805e;
+    --line: #333333;
+    --muted: #aaaaaa;
+    --panel: #181818;
+}
+
+/* Shared stylesheet for all pages */
+
+/* Universal selector: reset browser default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Type (tag) selectors */
+body {
+    background-color: var(--ink);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+}
+
+/* Header with tabs */
+header {
+    position: fixed;
+    z-index: 1;
+    width: 100%;
+    padding: 16px 40px;
+    background-color: var(--header);
+}
+
+/* Descendant selector: all links inside header */
+header a {
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+/* Child selector: links directly inside nav */
+nav > a {
+    opacity: 0.6;
+}
+
+/* Selector group: :hover pseudo-class and the current tab class */
+nav a:hover,
+nav a.active {
+    opacity: 1;
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Full-screen photo */
+.photo {
+    position: relative;
+    height: 100vh;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* fill the screen without distortion */
+}
+
+.photo img.contain { object-fit: contain; }   /* show the whole photo */
+.photo img.top { object-position: top; }      /* keep the top of the frame */
+
+/* Caption on top of the photo */
+.photo__caption {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    max-width: 520px;
+    text-shadow: 0 0 8px var(--ink);
+}
+
+h1, h2 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 8px 0;
+}
+
+.meta {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* Attribute selector + pseudo-element: arrow after external links */
+a[target="_blank"]::after {
+    content: " ↗";
+}
+
+/* Home page (id selectors) */
+#hero img {
+    object-position: center 75%; /* keep Earth above the heading */
+}
+
+#categories {
+    scroll-margin-top: 80px;
+    display: flex;
+}
+
+#categories .photo {
+    flex: 1 1 280px;
+    height: 65vh;
+    text-decoration: none;
+}
+
+#categories img {
+    filter: brightness(0.6);
+}
+
+/* Catalog and table */
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 120px 40px 60px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 32px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--accent);
+}
+
+td img {
+    width: 96px;
+    height: 60px;
+    object-fit: cover;
+}
+
+/* Table alignment */
+.left   { text-align: left; }
+.center { text-align: center; }
+.right  { text-align: right; }
+
+footer {
+    padding: 24px 40px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Phones */
+@media (max-width: 700px) {
+    header { padding: 12px 16px; }
+    nav { flex-wrap: wrap; gap: 12px; }
+    .photo__caption { left: 16px; right: 16px; }
+    h1, h2 { font-size: 32px; }
+    #categories { flex-direction: column; }
+    #categories .photo { flex: auto; height: 55vh; }
+}
+
+/* Earth: responsive grid of photo cards */
+.earth-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+    padding: 100px 4% 40px;
+}
+
+.earth-gallery h1 { grid-column: 1 / -1; }
+.earth-gallery .photo { height: auto; background: var(--panel); }
+.earth-gallery img { height: 260px; }
+.earth-gallery .photo__caption { position: static; padding: 20px; }
+.earth-gallery h2 { font-size: 30px; }
+
+/* A satellite follows the ring above the home page title. */
+.orbit {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    animation: orbit 7s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: -4px auto;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit { animation: none; }
+}
+
+.vote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 440px;
+    margin-top: 24px;
+}
+
+.vote-form select, .vote-form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--muted);
+}
+
+.vote-form__button {
+    align-self: flex-start;
+    padding: 10px 20px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--accent);
+    border: 0;
+    cursor: pointer;
+}
+
+.vote-form__rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--muted);
+}
+
+.vote-form input[type="radio"] {
+    accent-color: var(--accent);
+}

@@ -1,0 +1,103 @@
+{
+    "/photos": {
+        "get": {
+            "data": [
+                {
+                    "title": "The Blue Marble",
+                    "url": "https://images.nasa.gov/details/as17-148-22727",
+                    "preview": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~thumb.jpg",
+                    "mission": "Apollo 17",
+                    "category": "Earth",
+                    "categoryUrl": "earth.html",
+                    "year": 1972
+                },
+                {
+                    "title": "The ISS above Earth",
+                    "url": "https://images.nasa.gov/details/iss056e201248",
+                    "preview": "https://images-assets.nasa.gov/image/iss056e201248/iss056e201248~thumb.jpg",
+                    "mission": "Soyuz MS-08, Expedition 56",
+                    "category": "Earth",
+                    "categoryUrl": "earth.html",
+                    "year": 2018
+                },
+                {
+                    "title": "The Edge of the Atmosphere",
+                    "url": "https://images.nasa.gov/details/iss007e07306",
+                    "preview": "https://images-assets.nasa.gov/image/iss007e07306/iss007e07306~thumb.jpg",
+                    "mission": "ISS Expedition 7",
+                    "category": "Earth",
+                    "categoryUrl": "earth.html",
+                    "year": 2003
+                },
+                {
+                    "title": "Earthrise",
+                    "url": "https://images.nasa.gov/details/as08-14-2383",
+                    "preview": "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~thumb.jpg",
+                    "mission": "Apollo 8",
+                    "category": "Moon",
+                    "categoryUrl": "moon.html",
+                    "year": 1968
+                },
+                {
+                    "title": "A Man on the Moon",
+                    "url": "https://images.nasa.gov/details/as11-40-5903",
+                    "preview": "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~thumb.jpg",
+                    "mission": "Apollo 11",
+                    "category": "Moon",
+                    "categoryUrl": "moon.html",
+                    "year": 1969
+                },
+                {
+                    "title": "Salute at Hadley",
+                    "url": "https://images.nasa.gov/details/as15-88-11866",
+                    "preview": "https://images-assets.nasa.gov/image/as15-88-11866/as15-88-11866~thumb.jpg",
+                    "mission": "Apollo 15",
+                    "category": "Moon",
+                    "categoryUrl": "moon.html",
+                    "year": 1971
+                },
+                {
+                    "title": "Full Moon from Orbit",
+                    "url": "https://images.nasa.gov/details/iss042e097549",
+                    "preview": "https://images-assets.nasa.gov/image/iss042e097549/iss042e097549~thumb.jpg",
+                    "mission": "ISS Expedition 42",
+                    "category": "Moon",
+                    "categoryUrl": "moon.html",
+                    "year": 2015
+                },
+                {
+                    "title": "Cosmic Cliffs",
+                    "url": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+                    "preview": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2022/07/STScI-01GA6KKWG229B16K4Q38CH3BXS.png/jcr:content/renditions/2000x1158.png",
+                    "mission": "James Webb Telescope",
+                    "category": "Deep Space",
+                    "categoryUrl": "space.html",
+                    "year": 2022
+                },
+                {
+                    "title": "Pillars of Creation",
+                    "url": "https://science.nasa.gov/image-detail/hubble-goes-high-def-to-revisit-the-iconic-pillars-of-creation",
+                    "preview": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_birthofstars_0-jpg.webp",
+                    "mission": "Hubble Telescope",
+                    "category": "Deep Space",
+                    "categoryUrl": "space.html",
+                    "year": 2014
+                },
+                {
+                    "title": "Mount Sharp on Mars",
+                    "url": "https://images.nasa.gov/details/PIA19912",
+                    "preview": "https://images-assets.nasa.gov/image/PIA19912/PIA19912~thumb.jpg",
+                    "mission": "Curiosity rover",
+                    "category": "Deep Space",
+                    "categoryUrl": "space.html",
+                    "year": 2015
+                }
+            ]
+        }
+    },
+    "/votes": {
+        "post": {
+            "ok": true
+        }
+    }
+}

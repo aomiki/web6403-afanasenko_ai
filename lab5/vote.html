@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote for your favourite photo</title>
+    <!-- Link the shared stylesheet -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: category tabs -->
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="earth.html">Earth</a>
+            <a href="moon.html">Moon</a>
+            <a href="space.html">Deep Space</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="vote.html" class="active" aria-current="page">Vote</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1>Vote for your favourite photo</h1>
+        <p id="confirmation" role="status"></p>
+        <form class="vote-form" novalidate>
+            <label>Photo
+                <select name="photo" required aria-describedby="photo-hint">
+                    <option value="">Choose a photo</option>
+                    <option>The Blue Marble</option>
+                    <option>The ISS above Earth</option>
+                    <option>The Edge of the Atmosphere</option>
+                    <option>Earthrise</option>
+                    <option>A Man on the Moon</option>
+                    <option>Salute at Hadley</option>
+                    <option>Full Moon from Orbit</option>
+                    <option>Cosmic Cliffs</option>
+                    <option>Pillars of Creation</option>
+                    <option>Mount Sharp on Mars</option>
+                </select>
+                <small class="vote-form__hint" id="photo-hint" aria-live="polite"></small>
+            </label>
+            <fieldset class="vote-form__rating" aria-describedby="rating-hint">
+                <legend>Rating</legend>
+                <label><input type="radio" name="rating" value="1" required> 1</label>
+                <label><input type="radio" name="rating" value="2"> 2</label>
+                <label><input type="radio" name="rating" value="3"> 3</label>
+                <label><input type="radio" name="rating" value="4"> 4</label>
+                <label><input type="radio" name="rating" value="5"> 5</label>
+                <small class="vote-form__hint" id="rating-hint" aria-live="polite"></small>
+            </fieldset>
+            <label>Comment (optional)
+                <textarea name="comment" rows="4" maxlength="1000" aria-describedby="comment-hint"></textarea>
+                <small class="vote-form__hint" id="comment-hint">0 / 1000 characters</small>
+            </label>
+            <button class="vote-form__button" type="submit">Cast vote</button>
+        </form>
+    </main>
+    <script src="vote.js"></script>
+</body>
+</html>

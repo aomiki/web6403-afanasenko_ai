@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Catalog</title>
+    <!-- Link the shared stylesheet -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: category tabs -->
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="earth.html">Earth</a>
+            <a href="moon.html">Moon</a>
+            <a href="space.html">Deep Space</a>
+            <a href="catalog.html" class="active" aria-current="page">Catalog</a>
+            <a href="vote.html">Vote</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <p id="catalog-summary" class="meta"></p>
+        <h1>Photo Catalog</h1>
+        <p>Every photo in the gallery in one table. NASA images are in the
+           <strong>public domain</strong>: you can use them for free, crediting NASA as the source.</p>
+
+        <p id="catalog-status" role="status">Loading photos…</p>
+
+        <!-- Table: the left / center / right classes set the alignment -->
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">#</th>
+                    <th class="center">Preview</th>
+                    <th class="left">Title</th>
+                    <th class="left">Mission</th>
+                    <th class="center">Category</th>
+                    <th class="right">Year</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        </div>
+    </main>
+
+    <footer>
+        Source: <a href="https://images.nasa.gov" target="_blank">NASA Image and Video Library</a>
+    </footer>
+
+    <template id="photo-row">
+        <tr>
+            <td class="center"></td>
+            <td class="center"><img alt=""></td>
+            <td class="left"><a target="_blank" rel="noopener"></a></td>
+            <td class="left"></td>
+            <td class="center"><a></a></td>
+            <td class="right"></td>
+        </tr>
+    </template>
+    <script src="catalog.js"></script>
+</body>
+</html>

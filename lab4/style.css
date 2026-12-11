@@ -2,6 +2,7 @@
     --ink: #000000;
     --text: #ffffff;
     --header: rgba(0, 0, 0, 0.6);
+    --clear: rgba(0, 0, 0, 0);
     --accent: #ff805e;
     --line: #333333;
     --muted: #aaaaaa;
@@ -104,8 +105,57 @@ a[target="_blank"]::after {
 }
 
 /* Home page (id selectors) */
-#hero img {
-    object-position: center 75%; /* keep Earth above the heading */
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--ink), var(--clear) 50%);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+#hero .photo__caption {
+    text-shadow: 0 1px 3px var(--ink), 0 0 8px var(--ink);
+}
+
+.roman-gallery {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 4%;
+    scroll-margin-top: 80px;
+}
+
+.roman-gallery__photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.roman-gallery__photo {
+    flex: 1 1 400px;
+    min-width: 0;
+    background: var(--panel);
+}
+
+.roman-gallery__photo a,
+.roman-gallery__photo img {
+    display: block;
+}
+
+.roman-gallery__photo img {
+    width: 100%;
+    height: auto;
+}
+
+.roman-gallery__photo figcaption {
+    padding: 16px 20px;
+}
+
+.roman-gallery__credits {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 #categories {
